@@ -1,6 +1,37 @@
 # CodeCollab
 
-A local collaborative coding workspace built with React, TypeScript, Tailwind, Monaco, Yjs, Express and Socket.IO. Use Node 22 or newer and npm. Local tests also passed on Node 20.19.4, which is below the declared engine for @runno/sandbox.
+CodeCollab is a real-time collaborative IDE and technical interview platform. Teams can edit a project together, run code, and restore checkpoints. Interviewers can prepare a problem privately, then release it to a candidate and follow their work as they type.
+
+[Open the Azure demo](https://code-collab.eastasia.cloudapp.azure.com) · [Deployment guide](DEPLOY.md) · [Run locally](#start-on-windows) · [CI checks](https://github.com/amrinXanc/CodeCollab/actions/workflows/check.yml)
+
+The demo uses Google sign-in and may be offline when the student VM is stopped. To try collaboration, create a room, share the invitation with a friend, and edit the same file in two browsers.
+
+## Two ways to work
+
+| Mode | What participants can do |
+| --- | --- |
+| [Collaboration](#try-a-pair-programming-session) | Share a project tree, edit with live cursors, run files by extension, chat and sketch on a whiteboard. |
+| [Interview](#interview-mode) | Choose a bank problem or write one with custom tests. Candidates see released instructions and visible tests. Interviewers can inspect hidden results and adjust the timer. |
+
+## Azure deployment
+
+```mermaid
+flowchart LR
+    Browser["React + Monaco + Yjs"] <-->|HTTPS / WSS| Edge
+    subgraph VM["Azure VM · Ubuntu 24.04 · Docker Compose"]
+        Edge[Caddy] <--> API["Express + Socket.IO"]
+        API <-->|BullMQ| Redis[(Redis)]
+        Redis <--> Worker
+        Worker <-->|Unix socket| Executor["Executor · no network"]
+    end
+    API <-->|Prisma over TLS| DB[(Azure Database for PostgreSQL)]
+```
+
+The API saves workspaces and interview state in managed PostgreSQL. Redis queues runs for a worker that sends code to a network-disabled executor. The demo runs one job at a time on a 1 GiB VM. The executor shares the host with the API, so use trusted participants and avoid sensitive code.
+
+## Local development
+
+Use Node.js 22 and npm. A fresh checkout defaults to embedded PostgreSQL via PGlite. For separate services and an isolated executor, use [Docker Compose](#docker-compose).
 
 ## Start on Windows
 
@@ -12,16 +43,16 @@ npm.cmd start
 
 Open http://127.0.0.1:3001. After the initial setup, use just `npm.cmd start`. For UI development, leave the backend running and run `npm.cmd run dev` in another terminal. Vite proxies API requests and WebSockets. Rebuild to update the UI served by the backend.
 
-## Backend infrastructure
+## Optional local infrastructure
 
-This Windows installation uses standalone PostgreSQL and Redis. **npm.cmd start** reads the local .data/windows-standalone marker, starts missing database services, and launches a separate execution worker with automatic restart. Check http://127.0.0.1:3001/health/ready for ready=true and execution=queue. A fresh checkout without the marker or service URLs uses PGlite and inline workers.
+The optional Windows launcher supports standalone PostgreSQL and Redis. **npm.cmd start** reads the local .data/windows-standalone marker, starts missing database services, and launches a separate execution worker with automatic restart. Check http://127.0.0.1:3001/health/ready for ready=true and execution=queue. A fresh checkout without the marker or service URLs uses PGlite and inline workers.
 
 The Windows services run under the current user and listen on loopback ports 55432 (PostgreSQL 17) and 56379 (Redis). Binaries, logs, data and random service credentials are in %LOCALAPPDATA%\CodeCollab\infra. These are shared by checkouts under that user. Keep the directory and .data/key private. Back up PostgreSQL and the signing key together. Do not copy a live database directory. Stopping the web application leaves these local database processes running.
 
 For a new Windows installation, use PowerShell in the project root after npm ci. The installer uses the npm PostgreSQL binaries and a pinned, checksum-verified community Redis Windows build. Run it only when the portable services are stopped or absent.
 
 1. Run **./infra/install-windows.ps1** and initialize the embedded app once if necessary.
-2. Stop the app before running **node infra/migrate.mjs --windows**. It copies users, sessions, rooms, memberships, interview rooms and saved problems in one destination transaction, compares records, and creates the marker only after commit. It refuses a populated destination. The original embedded database is retained as a point-in-time backup. The two copies do not synchronize. This installation has already completed this step.
+2. Stop the app before running **node infra/migrate.mjs --windows**. It copies users, sessions, rooms, memberships, interview rooms and saved problems in one destination transaction, compares records, and creates the marker only after commit. It refuses a populated destination. The original embedded database is retained as a point-in-time backup. The two copies do not synchronize.
 3. Run **npm.cmd start**. With explicit service URLs use **node server.mjs** and **npm.cmd run worker** in separate processes. Put REDIS_URL and CC_NAMESPACE on both. Keep DATABASE_URL and JWT_SECRET on API instances only. Use the same signing secret across replicas.
 
 ### Docker Compose
@@ -133,7 +164,7 @@ Projects include at most 200 relevant files and 512 KiB of text. The entry file 
 - The dashboard lists recently opened, owned and shared workspaces. Owners can rename or delete a workspace and manage access. Changing a role or removing a member replaces both invite links and returns open editors to the dashboard. Anyone with a current invitation can join. Treat links as private.
 - Prisma uses embedded PostgreSQL (PGlite) in .data/postgres by default. Run only one server per embedded database. On the first start, legacy .data/*.json workspaces are copied into the database. The originals are retained as backups. Back up the database and signing key before changing the deployment. Memberships, users and sessions have separate tables. Files, folders, chat, checkpoints and drawings live in the workspace JSONB document. Each edit locks and rewrites that row. Each room keeps 200 messages, 500 strokes and up to 30 checkpoints per file.
 - JavaScript runs as a single synchronous script inside QuickJS WebAssembly in a child process. Project mode bundles relative imports with esbuild using the in-memory workspace. Node packages and host files are unavailable. The runner sets a 32 MiB VM limit, a 1.5 second interrupt and a 4.5 second worker deadline. The sample output comes from executing the unchanged example when the example is first opened.
-- This is a development project. Keep it local and use trusted code. Before exposing it publicly, isolate runners on separate hosts, review access controls, payload validation, quotas, rate limits, monitoring and TLS, and review sessions and invite handling.
+- For workloads from mutually untrusted users, move execution onto dedicated infrastructure and review per-job isolation, quotas and monitoring.
 
 ## Account setup
 
@@ -176,4 +207,4 @@ With the production build running locally and Edge installed, `npm.cmd run smoke
 
 Run **npm.cmd run smoke:accounts** for the Edge account, membership and dashboard checks. This creates random test users and workspaces on the running server.
 
-Remaining roadmap items include load testing and deployment. No scalability numbers have been established.
+Future work includes load testing simultaneous interviews and measuring queue latency by language. No scalability numbers have been established.
