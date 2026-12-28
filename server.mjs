@@ -15,6 +15,7 @@ import { files, sample } from "./seed.mjs";
 import { run, workerReady, closeRunner } from "./runner.mjs";
 import { redis, observe, prefix, httpLimit, allow, cached } from "./shared.mjs";
 import { createHash } from "node:crypto";
+import { isIP } from "node:net";
 
 checkDeployment(process.env);
 const app = express(),
@@ -24,6 +25,9 @@ const app = express(),
     connectTimeout: 15000,
   });
 app.disable("x-powered-by");
+// Only enabled when Caddy is the sole published entry point and rewrites XFF.
+const behindEdge = process.env.TRUST_EDGE === "1";
+if (behindEdge) app.set("trust proxy", 1);
 app.use(browserPolicy);
 io.engine.use((req, res, next) =>
   trustedOrigin(req.headers) ? next() : next(Error("Invalid origin")),
@@ -145,7 +149,12 @@ function meta(r) {
 io.use(async (s, next) => {
   let auth;
   try {
-    if (!(await allow("connect:" + s.handshake.address, 120)))
+    const forwarded = s.handshake.headers["x-forwarded-for"];
+    const client =
+      behindEdge && typeof forwarded === "string" && isIP(forwarded)
+        ? forwarded
+        : s.handshake.address;
+    if (!(await allow("connect:" + client, 120)))
       return next(Error("Too many connections. Try again shortly."));
     auth = await identity(s.handshake.headers);
   } catch {

@@ -19,6 +19,15 @@ export function checkDeployment(env) {
     throw Error("External APP_URL requires HTTPS.");
   if (
     external &&
+    env.TRUST_EDGE === "1" &&
+    !(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) &&
+    !(env.SMTP_URL && env.MAIL_FROM)
+  )
+    throw Error(
+      "Configure Google sign-in or email delivery before starting the public site.",
+    );
+  if (
+    external &&
     (env.SMTP_URL === "smtp://mailpit:1025" ||
       /@resend\.dev\b/i.test(env.MAIL_FROM || ""))
   )

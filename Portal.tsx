@@ -423,11 +423,13 @@ export function Access({
           <form className="authCard" onSubmit={submit}>
             <h2>{signup ? "Create your account" : "Welcome back"}</h2>
             <p>
-              {signup
-                ? "We will send a six-digit code to verify your email."
-                : sessionStorage.getItem("after-login")
-                  ? "Sign in to continue to your invitation or workspace."
-                  : "Sign in to your workspaces."}
+              {signup && !mail
+                ? "Use a connected account to sign up."
+                : signup
+                  ? "We will send a six-digit code to verify your email."
+                  : sessionStorage.getItem("after-login")
+                    ? "Sign in to continue to your invitation or workspace."
+                    : "Sign in to your workspaces."}
             </p>
             {(google || github) && (
               <>
@@ -449,64 +451,74 @@ export function Access({
                     Continue with GitHub
                   </button>
                 )}
-                <div className="divider">or use email</div>
+                {(!signup || mail) && (
+                  <div className="divider">or use email</div>
+                )}
               </>
             )}
-            {signup && (
-              <label>
-                Display name
-                <input
-                  name="name"
-                  required
-                  maxLength={24}
+            {(!signup || mail) && (
+              <>
+                {signup && (
+                  <label>
+                    Display name
+                    <input
+                      name="name"
+                      required
+                      maxLength={24}
 
-                  autoComplete="name"
-                  placeholder="Your name"
-                />
-              </label>
+                      autoComplete="name"
+                      placeholder="Your name"
+                    />
+                  </label>
+                )}
+                <label>
+                  Email
+                  <input
+                    name="email"
+                    required
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                  />
+                </label>
+                <label>
+                  Password
+                  <input
+                    name="password"
+                    type="password"
+                    required
+                    minLength={signup ? 10 : 1}
+                    maxLength={256}
+                    autoComplete={signup ? "new-password" : "current-password"}
+                    placeholder={
+                      signup ? "At least 10 characters" : "Your password"
+                    }
+                  />
+                </label>
+                {!signup && mail && (
+                  <button
+                    type="button"
+                    className="accountLink"
+                    onClick={() => navigate("forgot")}
+                  >
+                    Forgot password?
+                  </button>
+                )}
+                {error && (
+                  <p className="bad" role="alert">
+                    {error}
+                  </p>
+                )}
+                <button className="green" disabled={busy}>
+                  {busy
+                    ? "Please wait…"
+                    : signup
+                      ? "Create account"
+                      : "Sign in"}
+                  <ArrowRight />
+                </button>
+              </>
             )}
-            <label>
-              Email
-              <input
-                name="email"
-                required
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-              />
-            </label>
-            <label>
-              Password
-              <input
-                name="password"
-                type="password"
-                required
-                minLength={signup ? 10 : 1}
-                maxLength={256}
-                autoComplete={signup ? "new-password" : "current-password"}
-                placeholder={
-                  signup ? "At least 10 characters" : "Your password"
-                }
-              />
-            </label>
-            {!signup && mail && (
-              <button
-                type="button"
-                className="accountLink"
-                onClick={() => navigate("forgot")}
-              >
-                Forgot password?
-              </button>
-            )}
-            {error && (
-              <p className="bad" role="alert">
-                {error}
-              </p>
-            )}
-            <button className="green" disabled={busy}>
-              {busy ? "Please wait…" : signup ? "Create account" : "Sign in"}
-              <ArrowRight />
-            </button>
             <small>
               {signup ? "Already registered?" : "New to CodeCollab?"}{" "}
               <button
