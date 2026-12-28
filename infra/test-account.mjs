@@ -11,8 +11,8 @@ export async function checkInbox(base) {
     "Run registration tests only with local Mailpit",
   );
 }
-export async function readCode(email) {
-  const inbox = "http://127.0.0.1:8025/api/v1/";
+export async function readCode(email, port = 8025) {
+  const inbox = "http://127.0.0.1:" + port + "/api/v1/";
   for (let i = 0; i < 30; i++) {
     if (codes.has(email)) return codes.get(email);
     const { messages } = await (
@@ -51,16 +51,14 @@ export async function member(base, page) {
   assert.equal(response.status, 200);
   const cookie = response.headers.get("set-cookie").split(";")[0];
   if (page)
-    await page
-      .context()
-      .addCookies([
-        {
-          name: "cc_session",
-          value: cookie.slice(cookie.indexOf("=") + 1),
-          url: new URL("/", base).href,
-          httpOnly: true,
-        },
-      ]);
+    await page.context().addCookies([
+      {
+        name: "cc_session",
+        value: cookie.slice(cookie.indexOf("=") + 1),
+        url: new URL("/", base).href,
+        httpOnly: true,
+      },
+    ]);
   const [workspace] = await (
     await fetch(new URL("/api/rooms", base), { headers: { cookie } })
   ).json();

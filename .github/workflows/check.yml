@@ -41,6 +41,12 @@ jobs:
           TEST_DATABASE_URL: postgresql://postgres:ci-only@127.0.0.1:5432/postgres
           TEST_REDIS_URL: redis://127.0.0.1:6379
       - run: npm run compose:env
+      - name: Validate Azure Compose configuration
+        env:
+          SITE_HOST: demo.example.com
+          AZURE_PG_HOST: example.postgres.database.azure.com
+        run: |
+          docker compose --env-file .env.compose -f compose.yaml -f compose.cloud.yaml -f compose.azure.yaml config --quiet
       - run: docker compose --env-file .env.compose up --build --wait --wait-timeout 150 -d
       - run: curl -fsS http://127.0.0.1:3002/health/ready
       - run: node infra/check-isolation.mjs
