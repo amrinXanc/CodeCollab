@@ -1,0 +1,49 @@
+name: CodeCollab checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 4s --health-retries 15
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 4s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:infra
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:ci-only@127.0.0.1:5432/postgres
+          TEST_REDIS_URL: redis://127.0.0.1:6379
+      - run: npm run compose:env
+      - run: docker compose --env-file .env.compose up --build --wait --wait-timeout 150 -d
+      - run: curl -fsS http://127.0.0.1:3002/health/ready
+      - run: node infra/check-isolation.mjs
+      - run: npm run test:concurrency
+      - if: always()
+        run: if test -f .env.compose; then docker compose --env-file .env.compose down; fi

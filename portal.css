@@ -1,0 +1,567 @@
+﻿.portal {
+  height: 100dvh;
+  overflow: auto;
+  background: #101217;
+  color: #edf0f6;
+  font-size: 14px;
+}
+.portal .frame {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+.portal .top,
+.actions,
+.userMenu,
+.dashHeading,
+.filters,
+.roomBottom,
+.member,
+.facts,
+.demoTitle,
+.demoTabs,
+.demoOut,
+.swatches,
+.search,
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.portal .top {
+  height: 84px;
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
+}
+.portal .brand {
+  font-size: 20px;
+  gap: 9px;
+}
+.portal .green,
+.portal .invite,
+.danger {
+  height: 41px;
+  padding: 0 18px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.portal .top .invite {
+  height: 36px;
+  font-size: 13px;
+}
+.portal .invite:hover {
+  background: #303542;
+}
+.portal p {
+  line-height: 1.6;
+  color: #a7afbf;
+}
+.portal .bad {
+  color: #ff969e;
+  margin: 15px 0;
+}
+.portal h1 {
+  margin: 0;
+  font-weight: 660;
+  letter-spacing: -0.045em;
+}
+.portal h2 {
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.intro {
+  background:
+    radial-gradient(ellipse at 78% 48%, #1d3c36aa, transparent 44%), #101217;
+}
+.hero {
+  min-height: calc(100dvh - 105px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+  padding: 55px 0 80px;
+}
+.kicker {
+  color: var(--green);
+  letter-spacing: 1.8px;
+  font-size: 11px;
+  font-weight: 650;
+  gap: 11px;
+}
+.kicker span {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px #63e8ae15;
+}
+.pitch h1 {
+  font-size: clamp(44px, 5.55vw, 77px);
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+  margin: 25px 0;
+}
+.pitch h1 strong {
+  color: var(--green);
+  font-weight: inherit;
+}
+.pitch p {
+  font-size: 18px;
+  max-width: 445px;
+}
+.pitch .actions {
+  margin-top: 34px;
+}
+.pitch button {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+}
+.demo {
+  position: relative;
+  border: 1px solid #3a444a;
+  box-shadow:
+    0 32px 65px #0005,
+    0 0 0 7px #badcff06;
+  border-radius: 15px;
+  background: #14171d;
+  overflow: hidden;
+  padding-bottom: 24px;
+}
+.demoTitle,
+.demoTabs,
+.demoOut {
+  height: 50px;
+  background: #1c2027;
+  border-bottom: 1px solid #2c333b;
+  padding: 0 21px;
+  font-size: 13px;
+  gap: 9px;
+}
+.demoTitle span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff887d;
+}
+.demoTitle span:nth-child(2) {
+  background: #ffce75;
+}
+.demoTitle span:nth-child(3) {
+  background: #67d6ac;
+}
+.demoTitle strong {
+  margin: auto;
+  padding-right: 32px;
+  font-weight: 520;
+}
+.demo svg {
+  width: 16px;
+  color: #a5b0c0;
+}
+.demoTabs {
+  background: #181b22;
+}
+.demoTabs b {
+  color: #ffce75;
+}
+.demoTabs span,
+.demoOut span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  margin-left: auto;
+  font-size: 12px;
+}
+.demoTabs span svg,
+.demoOut span svg {
+  color: inherit;
+}
+.snippet {
+  font:
+    clamp(11px, 1.05vw, 15px)/2.1 "JetBrains Mono",
+    monospace;
+  white-space: pre;
+  padding: 24px 0;
+  color: #cee3ff;
+}
+.snippet small {
+  display: inline-block;
+  width: 10%;
+  text-align: center;
+  color: #757e90;
+}
+.snippet em {
+  color: #c59dff;
+  font-style: normal;
+}
+.snippet b {
+  color: #6adbbc;
+  font-weight: 400;
+}
+.snippet i {
+  font-style: normal;
+}
+.snippet u {
+  color: #ffbc86;
+  text-decoration: none;
+}
+.snippet mark {
+  display: inline-block;
+  position: relative;
+  top: -13px;
+  margin-left: 2px;
+  color: #15191f;
+  background: #bc9cff;
+  padding: 1px 6px;
+  border-radius: 4px 4px 4px 0;
+  font: 600 11px/1.5 "Inter Variable";
+}
+.snippet mark:before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  left: 0;
+  top: 100%;
+  height: 18px;
+  background: inherit;
+}
+.snippet div:nth-child(7) mark {
+  background: #65dbb0;
+}
+.demoOut {
+  border-top: 1px solid var(--line);
+  height: 42px;
+  background: #181b21;
+}
+.demo code {
+  display: block;
+  padding: 15px 24px 0;
+}
+.authCard {
+  width: min(412px, 100%);
+  margin: clamp(36px, 10vh, 115px) auto;
+  padding: 34px;
+  border-radius: 16px;
+  border: 1px solid #333945;
+  background: #191d24;
+  box-shadow: 0 22px 80px #0004;
+}
+.authCard h2 {
+  font-size: 26px;
+}
+.authCard p {
+  margin: 8px 0 22px;
+}
+.authCard label,
+.portal .modal label {
+  display: block;
+  font-size: 13px;
+  font-weight: 520;
+  margin-top: 17px;
+}
+.authCard input,
+.portal .modal input:not([type="checkbox"]) {
+  width: 100%;
+  background: #11141a;
+  border: 1px solid #363c46;
+  border-radius: 7px;
+  height: 43px;
+  margin-top: 8px;
+  padding: 0 12px;
+  outline-color: var(--green);
+}
+.authCard .green,
+.authCard .invite {
+  width: 100%;
+}
+.authCard .green {
+  margin-top: 22px;
+}
+.authCard small {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.authCard small button,
+.activeFilter {
+  color: var(--green);
+}
+.dashHeading {
+  margin: 60px 0 36px;
+  justify-content: space-between;
+}
+.dashHeading h1 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+.filters {
+  border-bottom: 1px solid var(--line);
+  gap: 26px;
+  margin-bottom: 26px;
+}
+.filters button {
+  height: 56px;
+  font-weight: 510;
+}
+.activeFilter {
+  box-shadow: inset 0 -2px var(--green);
+}
+.search {
+  margin-left: auto;
+  background: #171b22;
+  border: 1px solid #30353f;
+  border-radius: 7px;
+  padding: 0 12px;
+  gap: 9px;
+  height: 37px;
+  color: var(--dim);
+}
+.search svg,
+.facts svg {
+  width: 16px;
+}
+.search input {
+  outline: none;
+  color: white;
+  min-width: 0;
+}
+.roomGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+  gap: 20px;
+  padding-bottom: 40px;
+}
+.room {
+  background: #191c23;
+  border: 1px solid #30353f;
+  border-radius: 13px;
+}
+.room:hover {
+  border-color: #4b7267;
+}
+.roomOpen {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 22px;
+  gap: 14px;
+}
+.roomOpen h2 {
+  width: 100%;
+  color: #f2f5fa;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 19px;
+}
+.roomOpen > svg {
+  margin-left: auto;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  color: var(--green);
+  background: #233b34;
+  border-radius: 10px;
+}
+.room:nth-child(3n + 2) .tile {
+  color: #ad9dfd;
+  background: #302d46;
+}
+.room:nth-child(3n) .tile {
+  color: #90bdff;
+  background: #202f42;
+}
+.tile svg {
+  width: 22px;
+  height: 22px;
+}
+.tag {
+  border-radius: 14px;
+  background: #ffffff0a;
+  padding: 4px 9px;
+  text-transform: capitalize;
+  font-size: 11px;
+}
+.facts {
+  gap: 7px;
+  font-size: 13px;
+}
+.facts svg:nth-child(2) {
+  margin-left: 10px;
+}
+.roomBottom {
+  padding: 15px 22px;
+  border-top: 1px solid var(--line);
+}
+.roomBottom small,
+.member small {
+  margin-right: auto;
+}
+.member small {
+  margin-left: auto;
+  margin-right: 0;
+}
+.empty {
+  text-align: center;
+  margin-top: 40px;
+}
+.empty svg {
+  color: var(--green);
+  width: 36px;
+  height: 36px;
+  margin-bottom: 20px;
+}
+.empty h2 {
+  margin-bottom: 8px;
+}
+.portal .modal .actions {
+  margin: 18px 0 5px;
+  gap: 10px;
+}
+.member {
+  overflow-wrap: anywhere;
+  gap: 10px;
+  padding: 10px 0;
+}
+.member select {
+  margin-left: auto;
+  width: 104px;
+}
+.swatches {
+  gap: 10px;
+  margin-top: 12px;
+}
+.swatches button {
+  width: 24px;
+  height: 24px;
+  border-radius: 100%;
+  color: #111;
+}
+.danger {
+  background: #f88;
+  color: #290d12;
+}
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    max-width: 530px;
+    margin: auto;
+  }
+  .pitch h1 {
+    font-size: clamp(40px, 10vw, 66px);
+  }
+  .snippet {
+    font-size: clamp(10px, 2.6vw, 14px);
+  }
+  .dashHeading,
+  .filters {
+    flex-wrap: wrap;
+  }
+  .filters {
+    gap: 15px;
+  }
+  .search {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .filters button svg,
+  .userMenu span:not(.avatar) {
+    display: none;
+  }
+  .top .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .portal .top {
+    height: 68px;
+    gap: 13px;
+  }
+  .dashHeading {
+    margin: 36px 0 16px;
+  }
+  .portal .invite,
+  .portal .green {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .authCard {
+    padding: 23px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .filters button {
+    font-size: 12px;
+  }
+  .demoTitle {
+    height: 42px;
+  }
+  .demoTabs {
+    height: 38px;
+  }
+  .portal .top .invite {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 400px) {
+  .filters {
+    gap: 10px;
+  }
+  .snippet mark {
+    font-size: 9px;
+    padding: 1px 3px;
+  }
+  .actions button svg {
+    display: none;
+  }
+  .portal .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.portal .accountLink,
+.portal .verifyLine button {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 550;
+}
+.portal .accountLink {
+  margin-top: 16px;
+}
+.portal .removeAccount {
+  color: #ff9999;
+}
+.portal .deleteFinal {
+  margin-top: 24px;
+  width: 100%;
+}
+.portal .verifyLine {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c2cbd6;
+  overflow-wrap: anywhere;
+}
+.portal .verifyLine button {
+  margin-left: 8px;
+}
+.portal .verifyLine span {
+  color: var(--green);
+}
+.portal .reminder {
+  margin: 20px 0;
+  padding: 12px 16px;
+  background: #19292a;
+  border: 1px solid #2a4544;
+  border-radius: 10px;
+}
+.authCard .invite + .invite {
+  margin-top: 10px;
+}

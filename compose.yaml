@@ -1,0 +1,124 @@
+name: codecollab
+x-node: &node
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=32m"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  stop_grace_period: 40s
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    restart: unless-stopped
+    ports: ["127.0.0.1:8025:8025"]
+    environment:
+      MP_MAX_MESSAGES: "100"
+    networks: [mail]
+  postgres:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: collab
+      POSTGRES_DB: collab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a random hex POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "collab", "-d", "collab"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction", "--requirepass", "${REDIS_PASSWORD:?Set a random hex REDIS_PASSWORD}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes: [redisdata:/data]
+    networks: [jobs]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  executor:
+    <<: *node
+    build: {context: ., target: executor}
+    network_mode: none
+    volumes: [executor-ipc:/ipc]
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 2
+    ulimits:
+      core: 0
+    healthcheck:
+      test: ["CMD","node","--input-type=module","-e","import {executorRequest} from './executor-client.mjs'; await executorRequest('/ipc/executor.sock')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+  worker:
+    <<: *node
+    build: {context: ., target: worker}
+    environment:
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      WORKER_CONCURRENCY: "2"
+      NODE_ENV: production
+      EXECUTOR_SOCKET: /ipc/executor.sock
+    volumes: [executor-ipc:/ipc:ro]
+    networks: [jobs]
+    mem_limit: 256m
+    memswap_limit: 256m
+    ulimits:
+      core: 0
+    cpus: 2
+    depends_on:
+      redis: {condition: service_healthy}
+      executor: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "infra/worker-health.mjs"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+  api:
+    <<: *node
+    build: {context: ., target: api}
+    env_file:
+      - ./infra/mail-defaults.env
+      - path: "${LOCALAPPDATA:-.}/CodeCollab/resend.env"
+        required: false
+    ports: ["127.0.0.1:${CODECOLLAB_PORT:-3001}:3001"]
+    environment:
+      DATABASE_URL: postgresql://collab:${POSTGRES_PASSWORD}@postgres:5432/collab
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:?Set a random hex JWT_SECRET}
+      NODE_ENV: production
+      APP_URL: ${APP_URL:-http://127.0.0.1:${CODECOLLAB_PORT:-3001}}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 2
+    ulimits:
+      core: 0
+    networks: [web, data, jobs, mail]
+    depends_on:
+      postgres: {condition: service_healthy}
+      worker: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3001/health/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+volumes:
+  executor-ipc:
+  pgdata:
+  redisdata:
+networks:
+  mail:
+  web:
+  data: {internal: true}
+  jobs: {internal: true}

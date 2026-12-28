@@ -1,0 +1,623 @@
+/* Shared feedback */
+button:focus-visible,
+.search:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.portal button,
+.shell button,
+.examShell button:not(.monaco-editor *) {
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    box-shadow 0.16s;
+}
+.portal .green:hover:not(:disabled),
+.examShell .green:hover:not(:disabled),
+.shell .run:hover:not(:disabled) {
+  background: #88f1c9;
+  box-shadow: 0 3px 20px #52e6ae20;
+  color: #0e2820;
+}
+.brand svg {
+  background: linear-gradient(135deg, #94f6c9, #42cfaa);
+  box-shadow: 0 1px 10px #6fe5bd15;
+}
+center,
+.listLoading,
+.runningCode {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: #c0c9d7;
+}
+center {
+  height: 100dvh;
+  flex-direction: column;
+  padding: 24px;
+}
+.listLoading {
+  padding: 45px 0;
+}
+.runningCode {
+  justify-content: flex-start;
+}
+center svg,
+.runningCode svg,
+.listLoading svg {
+  width: 19px;
+  height: 19px;
+  color: var(--green);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero,
+  .authCard,
+  .dashHeading,
+  .roomGrid,
+  .examList,
+  .modal,
+  .toast,
+  .examSample,
+  .sampleOutput,
+  .hintBanner {
+    animation: appear 0.22s ease-out;
+  }
+  .room {
+    transition:
+      transform 0.18s,
+      border-color 0.18s,
+      box-shadow 0.18s;
+  }
+  .room:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px #06090c4d;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin {
+    animation: none;
+  }
+}
+
+/* Interactive landing preview */
+.portal.intro {
+  background:
+    radial-gradient(ellipse at 78% 46%, #17463e80, transparent 45%),
+    radial-gradient(ellipse at 6% 98%, #27234755, transparent 44%), #0e1117;
+}
+.hero {
+  isolation: isolate;
+  position: relative;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 -4% 0 35%;
+  background: radial-gradient(#a7ebd837 1px, transparent 1px) 0 0/22px 22px;
+  mask-image: radial-gradient(ellipse, black, transparent 73%);
+  z-index: -1;
+}
+.pitch h1 strong {
+  background: linear-gradient(100deg, #70ebb2, #57dfcf);
+  background-clip: text;
+  color: transparent;
+}
+.pitch .actions {
+  flex-wrap: wrap;
+}
+.pitch .previewLink {
+  color: #d1d9e5;
+  padding: 0 12px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.pitch .previewLink:hover {
+  color: var(--green);
+}
+.hero .demo {
+  padding-bottom: 0;
+  min-width: 0;
+  border-color: #39464b;
+  background: linear-gradient(125deg, #171c24, #11141b);
+  box-shadow:
+    0 32px 80px #0007,
+    0 0 0 6px #c6f6e508;
+}
+.demo .demoTitle {
+  height: 57px;
+  gap: 6px;
+  padding: 0 16px;
+}
+.demoTitle strong {
+  margin: 0 auto 0 8px;
+  padding: 0;
+  color: #a3adbe;
+  font-size: 12px;
+}
+.demoTitle button {
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  gap: 6px;
+}
+.demoTitle button[aria-pressed="true"] {
+  color: var(--green);
+  background: #243c36;
+  box-shadow: inset 0 0 0 1px #43756270;
+}
+.demo button svg {
+  color: inherit;
+}
+.demoTabs span {
+  color: #99acbc;
+}
+.demo .snippet {
+  overflow-x: auto;
+}
+.snippet div:nth-child(7) {
+  background: #71edbd0a;
+}
+.sampleOutput,
+.sampleMeta,
+.sampleMeta span,
+.sampleCase,
+.sampleCase b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sampleOutput,
+.sampleMeta {
+  justify-content: space-between;
+}
+.sampleOutput {
+  height: 64px;
+  padding: 0 22px;
+}
+.sampleOutput code,
+.sampleCase code {
+  padding: 0;
+}
+.sampleOutput button {
+  color: var(--green);
+  font-size: 12px;
+}
+.sampleOutput button:hover {
+  text-decoration: underline;
+}
+.examSample {
+  padding: clamp(18px, 2.5vw, 34px);
+  min-height: clamp(405px, 34vw, 490px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.examSample h2 {
+  font-size: 25px;
+  margin-top: 6px;
+}
+.examSample p {
+  font-size: 15px;
+}
+.sampleMeta {
+  color: #c6b7ff;
+  font-weight: 550;
+  font-size: 13px;
+}
+.sampleMeta span:last-child {
+  color: var(--green);
+}
+.sampleCase {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #10141b;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.sampleCase b {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--green);
+}
+.privateCase b {
+  color: #ffd38e;
+}
+.examSample button {
+  align-self: start;
+  margin-top: auto;
+}
+
+/* Workspace and interview lists */
+.dashboard {
+  background: linear-gradient(160deg, #17242166, transparent 32%), #101217;
+}
+.dashboard .top {
+  height: 76px;
+}
+.dashboard .top .brand,
+.intro .top:has(+ .authCard) .brand {
+  font-size: 18px;
+  gap: 9px;
+}
+.examShell .overline {
+  text-decoration: none;
+}
+.dashboard .modeNav {
+  margin-top: 26px;
+}
+.dashboard .dashHeading {
+  margin: 30px 0 24px;
+}
+.dashboard .actions {
+  flex-wrap: wrap;
+}
+.dashboard .room {
+  background: linear-gradient(120deg, #1c2029, #171b22);
+}
+.room.pinned {
+  border-color: #417967;
+}
+.room .pin[aria-pressed="true"] {
+  color: var(--green);
+}
+.room .pin[aria-pressed="true"] svg {
+  fill: #62d7b433;
+}
+.roomBottom {
+  gap: 12px;
+  padding: 12px 18px;
+}
+.roomBottom button {
+  height: 28px;
+  min-width: 22px;
+  border-radius: 5px;
+}
+.roomBottom button:hover {
+  background: #ffffff10;
+}
+.roomBottom button[title="Delete workspace"]:hover {
+  color: #ff9797;
+}
+.roomBottom small {
+  font-size: 11px;
+}
+.roomOpen .tag {
+  letter-spacing: 0.02em;
+}
+.search input {
+  flex: 1;
+  width: 100%;
+}
+.search kbd {
+  border: 1px solid #3b424d;
+  padding: 1px 5px;
+  font: 12px "JetBrains Mono";
+  border-radius: 4px;
+}
+.dashboard .search {
+  width: min(255px, 100%);
+}
+.examList button > span {
+  font-weight: 520;
+  padding: 5px 10px;
+  background: #272c36;
+  border-radius: 15px;
+}
+.examList [data-status="Waiting"] {
+  color: #ffcd87;
+  background: #3b3123;
+}
+.examList [data-status="Live"] {
+  background: #213c35;
+}
+.examList button > div:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* Editor and live interviews */
+.shell .bar {
+  background: #171b22;
+}
+.bar .success,
+.bar .bad {
+  font-variant-numeric: tabular-nums;
+}
+.shell .console pre {
+  overflow-wrap: anywhere;
+}
+.shell .console pre .command {
+  color: #aab7ca;
+}
+.chatToggle {
+  position: relative;
+}
+.unread {
+  background: var(--green);
+  color: #102820;
+  font-size: 10px;
+  font-weight: 700;
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  min-width: 16px;
+  padding: 2px 4px;
+  border-radius: 10px;
+}
+.shell .toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: max-content;
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+  box-shadow: 0 10px 34px #0007;
+  border-left: 3px solid var(--green);
+  background: #202631;
+}
+.examShell .examClock {
+  background: #18322e;
+  padding: 7px 11px;
+  border-radius: 8px;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.examClock[data-urgency="pending"] {
+  color: #c1cadd;
+  background: #262b34;
+}
+.examClock[data-urgency="low"] {
+  color: #ffce84;
+  background: #372e21;
+}
+.examClock[data-urgency="critical"] {
+  color: #ffa5aa;
+  background: #40242e;
+}
+.jumpPanels {
+  display: none;
+}
+.examShell .examTabs {
+  overflow-x: auto;
+  flex: none;
+}
+.examShell .caseBox {
+  overflow-wrap: anywhere;
+}
+.examShell .runLine {
+  flex-shrink: 0;
+}
+@media (max-width: 1100px) {
+  .dashboard .dashHeading {
+    flex-wrap: wrap;
+  }
+  .dashboard .filters {
+    flex-wrap: wrap;
+  }
+  .examShell header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .examShell header .invite,
+  .examShell .runLine button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .jumpPanels {
+    display: flex;
+    flex-basis: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: 5px;
+    gap: 4px;
+  }
+  .jumpPanels button {
+    flex: 1;
+    font-size: 12px;
+    padding: 6px;
+    background: #232831;
+    border-radius: 6px;
+  }
+  .jumpPanels button:focus {
+    color: var(--green);
+    background: #213c35;
+  }
+  .examShell header {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .examShell .runLine {
+    padding: 10px;
+    gap: 7px;
+  }
+  .examShell .runLine button {
+    font-size: 12px;
+  }
+  .examShell .controlSide {
+    min-height: 50dvh;
+  }
+  .dashboard .search {
+    width: 100%;
+  }
+  .dashboard .filters {
+    gap: 14px;
+  }
+  .dashboard .filters button {
+    height: 42px;
+  }
+  .dashboard .search kbd {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .portal .top {
+    gap: 10px;
+  }
+  .portal.intro .top button {
+    font-size: 12px;
+  }
+  .hero {
+    padding: 42px 0;
+    gap: 34px;
+  }
+  .pitch .actions {
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .pitch p {
+    font-size: 16px;
+  }
+  .pitch .previewLink {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+  .demo .demoTitle {
+    padding: 0 11px;
+    gap: 5px;
+    height: 48px;
+  }
+  .demoTitle strong {
+    font-size: 0;
+  }
+  .demoTitle button {
+    padding: 7px 8px;
+  }
+  .demoTitle span {
+    width: 8px;
+    height: 8px;
+  }
+  .demo .snippet {
+    font-size: clamp(9px, 2.55vw, 13px);
+  }
+  .sampleCase code {
+    font-size: 11px;
+  }
+  .dashboard .modeNav {
+    display: flex;
+    width: 100%;
+  }
+  .modeNav button {
+    flex: 1;
+    padding: 10px;
+  }
+  .dashboard .dashHeading {
+    margin: 23px 0;
+  }
+  .dashboard .dashHeading h1 {
+    font-size: 29px;
+  }
+  .dashboard .dashHeading .actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .dashboard .dashHeading .actions > button {
+    flex: 1;
+    min-width: 0;
+  }
+  .dashboard .dashHeading .actions button {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .dashboard .filters {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .dashboard .roomBottom {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .examList > button {
+    padding: 14px 10px;
+    gap: 10px;
+  }
+  .examList .tile {
+    flex: none;
+    width: 32px;
+    height: 32px;
+  }
+  .examList button > span {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  .examList button > svg {
+    display: none;
+  }
+  .examShell .examClock {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .examShell header .invite {
+    gap: 5px;
+  }
+  .examShell header .grow {
+    display: none;
+  }
+  .shell .bar {
+    padding-inline: 7px;
+  }
+  .shell .bar .flex {
+    gap: 9px;
+  }
+}
+@media (max-width: 379px) {
+  .intro .top {
+    gap: 6px;
+  }
+  .portal.intro .top .invite {
+    padding-inline: 6px;
+  }
+  .dashboard .dashHeading .actions > button.green:last-child:nth-child(3) {
+    flex-basis: 100%;
+  }
+  .examShell .runLine button {
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .examShell .runLine button svg {
+    display: none;
+  }
+  .examShell header .invite {
+    padding: 0 7px;
+  }
+  .examShell header .invite svg {
+    display: none;
+  }
+  .examShell header .examRole {
+    padding: 5px 6px;
+  }
+  .examShell .fileLine {
+    font-size: 11px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .examShell .fileLine small {
+    font-size: 10px;
+  }
+  .examShell .fileLine select {
+    max-width: 105px;
+  }
+  .shell .bar .output svg {
+    display: none;
+  }
+  .dashboard .filters button {
+    font-size: 11px;
+  }
+  .dashboard .actions {
+    flex-wrap: wrap;
+  }
+}

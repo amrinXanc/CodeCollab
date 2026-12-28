@@ -1,0 +1,89 @@
+﻿.otpField {
+  letter-spacing: 0.4em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.profilePage .top {
+  justify-content: space-between;
+}
+.profilePage form {
+  max-width: 600px;
+  margin: clamp(24px, 6vh, 66px) auto;
+}
+.portal.profilePage h1 {
+  font-size: 32px;
+}
+.profilePage fieldset,
+.profilePage section {
+  min-width: 0;
+  margin: 22px 0;
+  padding: clamp(16px, 4vw, 30px);
+  border: 1px solid var(--line);
+  background: #181b22;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.photoRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+}
+.photoRow .avatar {
+  width: 86px;
+  height: 86px;
+  flex: none;
+  font-size: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.photoRow p {
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+.profilePage label input {
+  display: block;
+  width: 100%;
+  border: 1px solid #39404e;
+  background: #101217;
+  border-radius: 8px;
+  color: inherit;
+  margin: 9px 0 22px;
+  padding: 12px;
+}
+.profilePage .actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.profilePage .actions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #77e2bf;
+}
+.profilePage .swatches {
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.profilePage [aria-pressed="true"] {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.profilePage section .actions:last-child {
+  margin-top: 18px;
+  justify-content: space-between;
+}
+@media (max-width: 540px) {
+  .photoRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .profilePage .top {
+    gap: 6px;
+  }
+  .profilePage .top .brand {
+    font-size: 16px;
+  }
+}

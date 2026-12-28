@@ -1,0 +1,101 @@
+.resizeHandle {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+.resizeHandle[aria-orientation="vertical"] {
+  cursor: col-resize;
+  width: 10px;
+  margin-inline: -5px;
+}
+.resizeHandle[aria-orientation="horizontal"] {
+  cursor: row-resize;
+  height: 10px;
+  margin-block: -5px;
+}
+.resizeHandle::before {
+  content: "";
+  position: absolute;
+  inset: 0 4px;
+  background: var(--green);
+  opacity: 0;
+  transition: opacity 100ms;
+}
+.resizeHandle[aria-orientation="horizontal"]::before {
+  inset: 4px 0;
+}
+.resizeHandle:is(:hover, :focus-visible, .dragging)::before {
+  opacity: 1;
+}
+.grip-explorer,
+.grip-chat {
+  position: absolute;
+  inset-block: 0;
+}
+.grip-explorer {
+  right: 0;
+}
+.grip-chat {
+  left: 0;
+}
+.grip-output {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+}
+.shell .explorerSide {
+  width: clamp(
+    200px,
+    var(--size-explorer, clamp(214px, 17vw, 275px)),
+    calc(50vw - 224px)
+  );
+}
+.shell .right {
+  width: clamp(
+    262px,
+    var(--size-chat, clamp(290px, 23vw, 385px)),
+    calc(50vw - 175px)
+  );
+}
+.boardScroll {
+  overflow: auto;
+}
+@media (min-width: 850px) {
+  .shell .explorerSide {
+    position: relative;
+  }
+}
+@media (min-width: 1050px) {
+  .shell .right {
+    position: relative;
+  }
+}
+@media (max-width: 1049px) {
+  .shell .right {
+    width: min(calc(100vw - 56px), clamp(250px, var(--size-chat, 290px), 75vw));
+  }
+  .shell .explorerSide {
+    max-width: calc(100vw - 390px);
+    width: max(200px, var(--size-explorer, 214px));
+  }
+}
+@media (max-width: 849px) {
+  .shell .explorerSide {
+    max-width: calc(100vw - 68px);
+  }
+}
+@media (min-width: 901px) {
+  .grip-questionHeight,
+  .grip-editorHeight {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .grip-question,
+  .grip-controls {
+    display: none;
+  }
+}

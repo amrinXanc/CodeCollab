@@ -1,0 +1,82 @@
+generator client {
+ provider = "prisma-client-js"
+ engineType = "client"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model User {
+ id String @id
+ name String
+ email String? @unique
+ password String?
+ github String? @unique
+ google String? @unique
+ verified Boolean @default(false)
+ verifyHash String? @unique
+ verifyUntil DateTime?
+ resetHash String? @unique
+ resetUntil DateTime?
+ color String @default("#66dec2")
+ avatar String? @unique
+ photo Photo?
+ memberships Membership[]
+ sessions Session[]
+}
+model Photo {
+ userId String @id
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ data Bytes
+}
+model PendingSignup {
+ id String @id
+ email String @unique
+ name String
+ password String
+ existing String?
+ digest String
+ attempts Int
+ expires DateTime
+}
+model Session {
+ id String @id
+ userId String
+ user User @relation(fields:[userId], references:[id],onDelete:Cascade)
+ expires DateTime
+}
+model Workspace {
+ id String @id
+ body Json
+ members Membership[]
+ @@map("rooms")
+}
+model Membership {
+ userId String
+ roomId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ workspace Workspace @relation(fields:[roomId],references:[id],onDelete:Cascade)
+ role String
+ opened DateTime @default(now())
+ @@id([userId,roomId])
+ @@index([roomId])
+}
+model Migration {
+ id String @id
+}
+
+model InterviewRoom {
+ id String @id
+ host String
+ candidate String?
+ body Json
+ updated DateTime @updatedAt
+ @@index([host])
+ @@index([candidate])
+}
+model SavedProblem {
+ id String @id
+ host String
+ body Json
+ @@index([host])
+}

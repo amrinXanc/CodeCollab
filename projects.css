@@ -1,0 +1,136 @@
+﻿.transferShade {
+  z-index: 50;
+  color: #ebeff7;
+  font-size: 14px;
+}
+.modal.transfer {
+  width: min(540px, 94vw);
+  padding: 24px;
+  max-height: 92dvh;
+}
+.transferHead,
+.transferFoot,
+.transferTabs,
+.transfer p[role="status"],
+.changeList > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.transferHead {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.transferTabs {
+  background: #11141a;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 9px;
+  margin-bottom: 20px;
+}
+.transferTabs button {
+  flex: 1;
+  justify-content: center;
+  border-radius: 7px;
+  height: 38px;
+}
+.transferTabs button[aria-pressed="true"] {
+  color: var(--green);
+  background: #252d36;
+}
+.transfer label {
+  display: block;
+  font-size: 13px;
+  font-weight: 560;
+  margin-top: 16px;
+}
+.transfer p,
+.skipFiles {
+  line-height: 1.55;
+  font-size: 13px;
+  color: #b4bdca;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.transfer p[role="alert"] {
+  color: #ffa69e;
+}
+.transfer a:not(.green),
+.transfer p[role="status"],
+.changeList small {
+  color: var(--green);
+}
+.transfer a:not(.green) {
+  text-decoration: underline;
+}
+.transfer a.green {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.transfer input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  color: var(--green);
+  cursor: pointer;
+}
+.transferFoot {
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+.changeList,
+.skipFiles {
+  max-height: 32dvh;
+  overflow: auto;
+}
+.changeList > div {
+  align-items: baseline;
+  background: #11141a;
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 5px;
+}
+.changeList input {
+  accent-color: var(--green);
+}
+.changeList details {
+  min-width: 0;
+  flex: 1;
+}
+.changeList summary,
+.skipFiles summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.changeList small {
+  float: right;
+}
+.changeList pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    12px/1.6 "JetBrains Mono",
+    monospace;
+  margin-top: 10px;
+}
+.transfer strong {
+  color: #f2f5fa;
+}
+.projectTools {
+  color: #b9c4d1;
+  padding: 5px;
+}
+.portal .dashHeading,
+.portal .dashHeading .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .modal.transfer {
+    padding: 16px;
+  }
+  .portal .dashHeading .actions {
+    gap: 8px;
+  }
+  .transferTabs button {
+    font-size: 13px;
+  }
+}
