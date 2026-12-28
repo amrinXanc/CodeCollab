@@ -7,3 +7,9 @@ dist/
 
 .env.*
 resend.env
+*.dump
+*.pem
+*.key
+*.ppk
+codecollab-release.tar.gz
+codecollab-images.tar

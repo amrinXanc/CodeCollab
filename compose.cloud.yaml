@@ -1,0 +1,35 @@
+name: codecollab-cloud
+services:
+  mailpit:
+    profiles: [local-inbox]
+    ports: !reset []
+  executor:
+    cpus: ${VM_CPUS:-1}
+  worker:
+    cpus: ${VM_CPUS:-1}
+  api:
+    cpus: ${VM_CPUS:-1}
+    ports: !reset []
+    env_file: !reset []
+    networks: !override [web, data, jobs]
+    environment:
+      APP_URL: https://${SITE_HOST:?Set SITE_HOST}
+      TRUST_EDGE: "1"
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+  edge:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    networks: [web]
+    environment:
+      SITE_HOST: ${SITE_HOST:?Set SITE_HOST}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - edge-config:/config
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  certificates:
+  edge-config:

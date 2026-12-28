@@ -1,0 +1,6 @@
+{$SITE_HOST} {
+    encode zstd gzip
+    reverse_proxy api:3001 {
+        header_up X-Forwarded-For {remote_host}
+    }
+}
